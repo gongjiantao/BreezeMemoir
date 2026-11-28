@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme (the main screen is light-only). -->
+    <style name="Base.Theme.Bei_porject" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/fab_background</item>
+        <item name="android:windowBackground">@color/page_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

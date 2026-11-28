@@ -1,0 +1,73 @@
+<resources>
+    <string name="app_name">晚风手记</string>
+
+    <string name="tab_timeline">序录</string>
+    <string name="tab_notebook">笺册</string>
+    <string name="search_hint">搜索全部笔记</string>
+    <string name="tag_uncategorized">未分类</string>
+
+    <string name="add_note">新建笔记</string>
+    <string name="delete_note">删除</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="settings">设置</string>
+    <string name="more">更多</string>
+
+    <string name="editor_hint">输入备忘</string>
+    <string name="add_category">添加分类</string>
+    <string name="share">分享</string>
+    <string name="list">列表</string>
+    <string name="checklist">清单</string>
+    <string name="voice">语音</string>
+
+    <string name="category_uncategorized">未分类</string>
+    <string name="category_diary">日记</string>
+    <string name="category_todo">待办</string>
+    <string name="category_idea">想法</string>
+    <string name="category_wish">想买</string>
+    <string name="category_note_count">共 %1$d 篇笔记</string>
+
+    <string name="pin_note">置顶笔记</string>
+    <string name="unpin_note">取消置顶</string>
+    <string name="pinned_indicator">已置顶</string>
+    <string name="audio_indicator">含录音</string>
+    <string name="voice_note">语音笔记</string>
+
+    <string name="recording">录音</string>
+    <string name="record_close">关闭</string>
+    <string name="record_done">完成</string>
+    <string name="record_pause">暂停</string>
+    <string name="record_resume">继续</string>
+    <string name="record_permission_denied">需要麦克风权限才能录音</string>
+    <string name="record_failed">录音失败，请重试</string>
+    <string name="delete_audio_title">删除录音</string>
+    <string name="delete_audio_message">确定要删除吗？</string>
+    <string name="delete">删除</string>
+
+    <string name="share_preview">分享预览</string>
+    <string name="save_to_gallery">保存到相册</string>
+    <string name="share_to_apps">分享</string>
+    <string name="saved_to_gallery">已保存到相册</string>
+    <string name="save_failed">保存失败</string>
+    <string name="share_failed">分享失败</string>
+    <string name="share_empty_note">笔记为空，无法分享</string>
+    <string name="share_brand">晚风手记</string>
+    <string name="back">返回</string>
+
+    <string name="backup_export">导出备份</string>
+    <string name="backup_import">导入备份</string>
+    <string name="backup_exporting">正在导出备份…</string>
+    <string name="backup_importing">正在导入备份…</string>
+    <string name="backup_export_done">已导出 %1$d 篇笔记、%2$d 段录音</string>
+    <string name="backup_import_done">已导入 %1$d 篇笔记</string>
+    <string name="backup_import_confirm">导入会覆盖当前所有笔记与录音，确定继续吗？</string>
+    <string name="backup_import_action">导入</string>
+    <string name="dark_mode">深色模式</string>
+    <string name="light_mode">浅色模式</string>
+    <string name="appearance">外观</string>
+    <string name="theme_follow_system">跟随系统</string>
+    <string name="theme_light">浅色模式</string>
+    <string name="theme_dark">深色模式</string>
+    <string name="backup_failed">操作失败，请检查备份文件</string>
+    <string name="backup_empty">还没有笔记可以备份</string>
+</resources>

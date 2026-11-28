@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Bei_porject" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/fab_background</item>
+        <item name="android:windowBackground">@color/page_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.Bei_porject" parent="Base.Theme.Bei_porject" />
+</resources>

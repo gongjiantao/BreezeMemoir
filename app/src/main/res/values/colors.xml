@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="page_background">#F5F0ED</color>
+    <color name="header_background">#F8F7F5</color>
+    <color name="search_background">#FFFFFF</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="chip_background">#EFEAE2</color>
+    <color name="icon_button_background">#FFFFFF</color>
+    <color name="fab_background">#4A3627</color>
+    <color name="fab_icon">#FFFFFF</color>
+    <color name="divider">#EEE9E1</color>
+
+    <color name="text_primary">#3E3A34</color>
+    <color name="text_secondary">#7C766C</color>
+    <color name="text_tertiary">#A8A196</color>
+    <color name="text_tab_inactive">#9A9388</color>
+    <color name="text_chip">#8D8579</color>
+
+    <color name="editor_background">#FDFCF8</color>
+    <color name="editor_accent">#8A6A4F</color>
+    <color name="editor_line">#ECEBE7</color>
+    <color name="editor_margin_line">#E9C6BC</color>
+    <color name="editor_hint">#B7B0A5</color>
+    <color name="checked_text">#B3ACA2</color>
+
+    <color name="pin_active">#EFCB55</color>
+    <color name="pin_inactive">#8A6A4F</color>
+    <color name="note_indicator">#A8A196</color>
+    <color name="category_icon_background">#ECE7E0</color>
+    <color name="category_lock">#B8B1A6</color>
+
+    <color name="audio_card_border">#E4DFD7</color>
+    <color name="record_panel_background">#FFFFFF</color>
+    <color name="record_circle_border">#DED8CF</color>
+    <color name="record_pause">#CE6B6B</color>
+    <color name="record_timer">#33302B</color>
+
+    <color name="share_background">#FAF6F1</color>
+    <color name="share_line">#EFC7C7</color>
+    <color name="share_text">#3A342C</color>
+    <color name="share_footer">#8C7D6B</color>
+    <color name="share_preview_page">#EDE7E1</color>
+</resources>
