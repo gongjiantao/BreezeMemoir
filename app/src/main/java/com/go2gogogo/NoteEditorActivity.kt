@@ -165,7 +165,7 @@ class NoteEditorActivity : AppCompatActivity() {
         input.onAudioLongClick = { confirmDeleteAudio(it) }
 
         input.setText(currentNote.content)
-        input.setSelection(input.text?.length ?: 0)
+        input.setSelection(0)
         input.refreshStyles()
         input.doAfterTextChanged { text ->
             val content = text?.toString().orEmpty()
@@ -202,6 +202,13 @@ class NoteEditorActivity : AppCompatActivity() {
                 WindowCompat.getInsetsController(window, window.decorView)
                     .show(WindowInsetsCompat.Type.ime())
             }
+        } else {
+            // 打开已有笔记时不自动聚焦、不显示光标，从第一行开始阅读
+            input.clearFocus()
+            val root = findViewById<View>(R.id.editorRoot)
+            root.isFocusableInTouchMode = true
+            root.requestFocus()
+            input.post { input.scrollTo(0, 0) }
         }
     }
 

@@ -5,8 +5,10 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.util.AttributeSet
 import android.view.MotionEvent
+import android.view.VelocityTracker
 import android.view.ViewConfiguration
 import android.view.inputmethod.BaseInputConnection
+import android.widget.OverScroller
 import androidx.appcompat.widget.AppCompatEditText
 import kotlin.math.abs
 
@@ -38,6 +40,9 @@ class NoteEditText @JvmOverloads constructor(
 
     private val longPressTimeout = ViewConfiguration.getLongPressTimeout().toLong()
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+    private val minimumFlingVelocity = ViewConfiguration.get(context).scaledMinimumFlingVelocity
+    private val scroller = OverScroller(context)
+    private var velocityTracker: VelocityTracker? = null
     private var audioPressRunnable: Runnable? = null
     private var pressedAudio: AudioAttachment? = null
     private var downX = 0f
@@ -188,8 +193,12 @@ class NoteEditText @JvmOverloads constructor(
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        val tracker = velocityTracker ?: VelocityTracker.obtain().also { velocityTracker = it }
+        tracker.addMovement(event)
+
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
+                scroller.forceFinished(true)
                 val audio = audioAt(event.x, event.y)
                 if (audio != null) {
                     pressedAudio = audio
@@ -221,14 +230,22 @@ class NoteEditText @JvmOverloads constructor(
                 if (pressed != null) {
                     val wasLongPress = audioPressRunnable == null
                     cancelAudioPress()
+                    recycleTracker()
                     if (!wasLongPress) onAudioClick?.invoke(pressed)
                     return true
                 }
                 val offset = getOffsetForPosition(event.x, event.y)
-                if (toggleCheckboxAt(offset) || toggleCheckboxAt(offset - 1)) return true
+                if (toggleCheckboxAt(offset) || toggleCheckboxAt(offset - 1)) {
+                    recycleTracker()
+                    return true
+                }
+                startFlingIfNeeded(tracker)
+                recycleTracker()
             }
 
             MotionEvent.ACTION_CANCEL -> {
+                recycleTracker()
+                scroller.forceFinished(true)
                 if (pressedAudio != null) {
                     cancelAudioPress()
                     return true
@@ -236,6 +253,31 @@ class NoteEditText @JvmOverloads constructor(
             }
         }
         return super.onTouchEvent(event)
+    }
+
+    /** 手指快速滑动后按速度继续惯性滚动 */
+    private fun startFlingIfNeeded(tracker: VelocityTracker) {
+        if (selectionStart != selectionEnd) return
+        tracker.computeCurrentVelocity(1000)
+        val velocityY = tracker.yVelocity
+        if (abs(velocityY) < minimumFlingVelocity) return
+        val contentHeight = (layout?.height ?: 0) + totalPaddingTop + totalPaddingBottom
+        val maxScroll = (contentHeight - height).coerceAtLeast(0)
+        if (maxScroll == 0) return
+        scroller.fling(0, scrollY, 0, -velocityY.toInt(), 0, 0, 0, maxScroll)
+        postInvalidateOnAnimation()
+    }
+
+    private fun recycleTracker() {
+        velocityTracker?.recycle()
+        velocityTracker = null
+    }
+
+    override fun computeScroll() {
+        if (scroller.computeScrollOffset()) {
+            scrollTo(scroller.currX, scroller.currY)
+            postInvalidateOnAnimation()
+        }
     }
 
     override fun onDetachedFromWindow() {
