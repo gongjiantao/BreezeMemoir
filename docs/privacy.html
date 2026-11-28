@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>晚风手记 · 隐私政策</title>
+<style>
+  :root {
+    --page: #F6EDE4;
+    --card: #FFFDFC;
+    --text: #3E3A34;
+    --secondary: #7C766C;
+    --accent: #8A6A4F;
+    --line: #E7DCD0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 48px 20px 80px;
+    background: var(--page);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height: 1.85;
+    font-size: 15px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .brand {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 3px 14px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.35;
+    margin: 0 0 8px;
+    letter-spacing: 1px;
+  }
+  .meta { color: var(--secondary); font-size: 13px; margin-bottom: 30px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px 26px;
+    box-shadow: 0 10px 30px rgba(122, 92, 64, 0.07);
+  }
+  h2 {
+    font-size: 17px;
+    margin: 30px 0 10px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+    line-height: 1.4;
+  }
+  h2:first-child { margin-top: 0; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 14px;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #FAF3EA; font-weight: 600; white-space: nowrap; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(138, 106, 79, .35); }
+  .note {
+    background: #FAF3EA;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #6B5844;
+    margin-bottom: 22px;
+  }
+  footer {
+    margin-top: 26px;
+    text-align: center;
+    color: var(--secondary);
+    font-size: 12.5px;
+  }
+  @media (max-width: 520px) {
+    body { padding: 32px 14px 60px; font-size: 14.5px; }
+    .card { padding: 22px 16px; border-radius: 14px; }
+    h1 { font-size: 24px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="brand">晚风手记</span>
+  <h1>隐私政策</h1>
+  <div class="meta">更新日期：2026 年 11 月 28 日 &nbsp;·&nbsp; 生效日期：2026 年 11 月 28 日</div>
+
+  <div class="card">
+    <div class="note">
+      「晚风手记」是一款完全离线的本地备忘录应用。你的笔记、录音等全部数据仅保存在你自己的手机中，
+      我们不会收集、上传、共享你的任何个人信息。
+    </div>
+
+    <h2>一、开发者信息</h2>
+    <p>应用名称：晚风手记<br />
+       应用包名：com.go2gogogo<br />
+       开发者：晚风手记（个人开发者）<br />
+       联系方式：见本政策第九条「联系我们」</p>
+
+    <h2>二、我们收集哪些信息</h2>
+    <p>本应用不设账号体系，不要求注册或登录，不收集你的姓名、手机号、身份证号、位置、通讯录、设备标识符等信息。</p>
+    <p>你在应用内主动创建的内容（包括文字笔记、待办、分类、置顶状态以及你主动录制的语音）均存储在本机应用私有目录中，不会离开你的设备。</p>
+
+    <h2>三、权限使用说明</h2>
+    <p>本应用仅申请以下一项系统权限：</p>
+    <table>
+      <tr><th>权限</th><th>用途</th><th>触发时机</th></tr>
+      <tr>
+        <td>麦克风（RECORD_AUDIO）</td>
+        <td>录制语音备忘，作为笔记的一部分保存在本地</td>
+        <td>仅在你点击录音按钮时申请并调用，拒绝授权不影响其他功能</td>
+      </tr>
+    </table>
+    <p>除上述权限外，本应用未申请存储、相册、定位、通讯录、短信、电话状态、通知、网络等任何其他权限。</p>
+
+    <h2>四、信息的存储与安全</h2>
+    <ul>
+      <li>笔记与录音保存在应用私有目录（Android 系统的 <code>/data/data/com.go2gogogo</code>），其他应用无法读取。</li>
+      <li>录音文件使用系统录音接口生成，仅存于本机，不上传至任何服务器。</li>
+      <li>当你主动使用「保存到相册」时，图片会写入系统相册；主动使用「分享」时，图片由系统分享面板交给你所选的第三方应用，此后的处理适用该第三方应用的隐私政策。</li>
+      <li>当你主动「导出备份」时，备份文件由系统文件选择器保存到你指定的位置；「导入备份」读取的文件同样由你自行选择。</li>
+      <li>卸载应用会删除应用私有目录内的全部笔记与录音，此操作不可恢复。</li>
+    </ul>
+
+    <h2>五、信息共享与第三方</h2>
+    <p>本应用不集成任何广告、统计分析、推送、社交登录或用户行为追踪 SDK；没有申请网络权限，不具备向服务器传输数据的能力，因此不存在向任何第三方出售、提供或共享个人信息的行为。</p>
+
+    <h2>六、未成年人保护</h2>
+    <p>本应用不面向未成年人单独收集任何个人信息。若未成年人在监护人指导下使用，其记录内容同样仅保存在本机。</p>
+
+    <h2>七、你的权利</h2>
+    <ul>
+      <li>你可以随时在应用内修改、删除任意笔记与录音。</li>
+      <li>你可以在系统设置中撤销麦克风权限，撤销后录音功能不可用，其他功能不受影响。</li>
+      <li>你可以通过清除应用数据或卸载应用，彻底删除本机保存的全部内容。</li>
+    </ul>
+
+    <h2>八、政策更新</h2>
+    <p>若本政策发生变更，我们会在本页面更新版本并修改「更新日期」。若涉及权限或数据处理方式的重大变化，会在应用更新说明中提示。</p>
+
+    <h2>九、联系我们</h2>
+    <p>如对本政策或个人信息处理有任何疑问、意见或投诉，可通过以下方式联系开发者：</p>
+    <ul>
+      <li>邮箱：<a href="mailto:gongjiantao@users.noreply.github.com">gongjiantao@users.noreply.github.com</a></li>
+      <li>GitHub Issues：<a href="https://github.com/gongjiantao/BreezeMemoir/issues" target="_blank" rel="noopener">github.com/gongjiantao/BreezeMemoir/issues</a></li>
+    </ul>
+    <p>我们会在收到反馈后尽快回复。</p>
+  </div>
+
+  <footer>晚风手记 · 记录每一个瞬间</footer>
+</div>
+</body>
+</html>
