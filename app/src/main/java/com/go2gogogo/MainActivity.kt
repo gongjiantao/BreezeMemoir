@@ -113,7 +113,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun maybeShowPrivacyConsent() {
         val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
-        if (prefs.getBoolean(KEY_PRIVACY_AGREED, false)) return
+        if (prefs.getBoolean(KEY_PRIVACY_AGREED, false)) {
+            ensureWelcomeNote()
+            return
+        }
 
         val dialog = Dialog(this)
         dialog.setContentView(R.layout.dialog_privacy_consent)
@@ -131,12 +134,33 @@ class MainActivity : AppCompatActivity() {
         dialog.findViewById<View>(R.id.privacyAgree).setOnClickListener {
             prefs.edit().putBoolean(KEY_PRIVACY_AGREED, true).apply()
             dialog.dismiss()
+            ensureWelcomeNote()
         }
         dialog.findViewById<View>(R.id.privacyDisagree).setOnClickListener {
             dialog.dismiss()
             finishAffinity()
         }
         dialog.show()
+    }
+
+    /** 首次使用时生成一篇「致用户」，用户删除后不再重复生成 */
+    private fun ensureWelcomeNote() {
+        val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
+        if (prefs.getBoolean(KEY_WELCOME_ADDED, false)) return
+        prefs.edit().putBoolean(KEY_WELCOME_ADDED, true).apply()
+        if (repository.load().isNotEmpty()) return
+
+        val now = System.currentTimeMillis()
+        repository.save(
+            Note(
+                id = now,
+                content = getString(R.string.welcome_note_content),
+                updatedAt = now
+            )
+        )
+        notes = repository.load()
+        noteAdapter.submit(notes)
+        updateCategories()
     }
 
     override fun onResume() {
@@ -363,5 +387,6 @@ class MainActivity : AppCompatActivity() {
         const val PREFS = "app_prefs"
         const val KEY_NIGHT_MODE = "night_mode_v2"
         const val KEY_PRIVACY_AGREED = "privacy_agreed"
+        const val KEY_WELCOME_ADDED = "welcome_note_added"
     }
 }
