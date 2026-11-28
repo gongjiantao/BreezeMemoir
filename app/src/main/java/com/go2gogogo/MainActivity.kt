@@ -271,7 +271,8 @@ class MainActivity : AppCompatActivity() {
                 getString(R.string.backup_export),
                 getString(R.string.backup_import),
                 getString(R.string.appearance),
-                getString(R.string.settings_privacy)
+                getString(R.string.settings_privacy),
+                getString(R.string.settings_about)
             )
         ) { index ->
             when (index) {
@@ -293,6 +294,7 @@ class MainActivity : AppCompatActivity() {
                 )
                 2 -> showThemeMenu(anchor)
                 3 -> startActivity(Intent(this, PrivacyPolicyActivity::class.java))
+                else -> startActivity(Intent(this, AboutActivity::class.java))
             }
         }.show(anchor)
     }

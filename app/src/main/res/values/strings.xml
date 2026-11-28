@@ -73,7 +73,24 @@
 
     <string name="welcome_note_content">致用户\n\n见字如面。\n\n我们总是在与时间赛跑。忙着赶路，忙着生活，忙着处理那些大大小小的事情。有时候，一闪而过的灵感还没来得及记下，就已经消失在人群里；有些想说的话，在心里反复斟酌，最后却再也没有说出口；还有一些看似平凡的日子，等到回头时，才发现原来它们早已成为记忆里珍贵的一部分。\n\n所以，我们想为你留一个地方。\n\n我始终认为，一款好的备忘录，不需要太多复杂的东西。\n这是一款专注于记录的备忘录应用。没有繁杂的功能，没有多余的设计，也不刻意追求功能上的堆砌。我们希望把简单、实用放在首位，让记录回归本身。\n\n如果你在使用过程中有任何功能上的需求、改进建议，或者发现了值得完善的地方，欢迎通过我们的联系邮箱告诉我们。\n每一份认真提出的建议，我们都会用心对待。我们也会根据实际需求，持续改进和完善产品。\n\n不追求繁杂，只专注记录。\n\n感谢你的使用，也感谢每一次相遇。</string>
 
-    <string name="settings_privacy">隐私政策</string>    <string name="privacy_title">隐私政策</string>
+    <string name="settings_privacy">隐私政策</string>
+    <string name="settings_about">关于</string>
+
+    <string name="about_title">关于</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_intro">晚风手记是一款专注记录的本地备忘录。文字、清单与语音备忘都保存在你的手机里，不上传服务器，也不收集个人信息。\n\n如果你在使用中遇到问题，或有功能上的建议，欢迎通过下方邮箱与开发者联系。</string>
+    <string name="about_developer_label">开发者</string>
+    <string name="about_developer_value">十六</string>
+    <string name="about_email_label">电子邮箱</string>
+    <string name="about_email_value">gongjiantao_io@163.com</string>
+    <string name="about_github_label">开源地址</string>
+    <string name="about_github_value">github.com/gongjiantao/BreezeMemoir</string>
+    <string name="about_github_url">https://github.com/gongjiantao/BreezeMemoir</string>
+    <string name="about_email_copied">邮箱已复制</string>
+    <string name="about_link_failed">无法打开链接</string>
+    <string name="about_copyright">© 2026 晚风手记 · 保留所有权利</string>
+
+    <string name="privacy_title">隐私政策</string>
     <string name="privacy_updated">更新日期：2026 年 11 月 28 日</string>
     <string name="privacy_consent_message">欢迎使用晚风手记。请阅读并同意《隐私政策》后继续使用。\n\n本应用仅在你主动录音时使用麦克风；笔记与录音均仅保存在本机，不上传服务器，不向任何第三方共享。</string>
     <string name="privacy_view_full">查看完整隐私政策</string>
