@@ -108,6 +108,35 @@ class MainActivity : AppCompatActivity() {
         }
 
         updateTabStyles()
+        maybeShowPrivacyConsent()
+    }
+
+    private fun maybeShowPrivacyConsent() {
+        val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
+        if (prefs.getBoolean(KEY_PRIVACY_AGREED, false)) return
+
+        val dialog = Dialog(this)
+        dialog.setContentView(R.layout.dialog_privacy_consent)
+        dialog.setCancelable(false)
+        dialog.window?.apply {
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            setLayout(
+                (resources.displayMetrics.widthPixels * 0.86f).toInt(),
+                android.view.WindowManager.LayoutParams.WRAP_CONTENT
+            )
+        }
+        dialog.findViewById<View>(R.id.privacyLink).setOnClickListener {
+            startActivity(Intent(this, PrivacyPolicyActivity::class.java))
+        }
+        dialog.findViewById<View>(R.id.privacyAgree).setOnClickListener {
+            prefs.edit().putBoolean(KEY_PRIVACY_AGREED, true).apply()
+            dialog.dismiss()
+        }
+        dialog.findViewById<View>(R.id.privacyDisagree).setOnClickListener {
+            dialog.dismiss()
+            finishAffinity()
+        }
+        dialog.show()
     }
 
     override fun onResume() {
@@ -201,7 +230,8 @@ class MainActivity : AppCompatActivity() {
             items = listOf(
                 getString(R.string.backup_export),
                 getString(R.string.backup_import),
-                getString(R.string.appearance)
+                getString(R.string.appearance),
+                getString(R.string.settings_privacy)
             )
         ) { index ->
             when (index) {
@@ -222,6 +252,7 @@ class MainActivity : AppCompatActivity() {
                     )
                 )
                 2 -> showThemeMenu(anchor)
+                3 -> startActivity(Intent(this, PrivacyPolicyActivity::class.java))
             }
         }.show(anchor)
     }
@@ -331,5 +362,6 @@ class MainActivity : AppCompatActivity() {
     private companion object {
         const val PREFS = "app_prefs"
         const val KEY_NIGHT_MODE = "night_mode_v2"
+        const val KEY_PRIVACY_AGREED = "privacy_agreed"
     }
 }
