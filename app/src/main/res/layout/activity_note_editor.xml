@@ -75,25 +75,33 @@
             android:layout_height="0dp"
             android:layout_weight="1">
 
-            <com.go2gogogo.NoteEditText
-                android:id="@+id/noteInput"
+            <ScrollView
+                android:id="@+id/noteScroll"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@null"
-                android:gravity="top|start"
-                android:hint="@string/editor_hint"
-                android:importantForAutofill="no"
-                android:includeFontPadding="false"
-                android:inputType="textMultiLine|textCapSentences"
-                android:lineSpacingExtra="16dp"
-                android:paddingStart="16dp"
-                android:paddingTop="6dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="12dp"
-                android:scrollbars="vertical"
-                android:textColor="@color/editor_accent"
-                android:textColorHint="@color/editor_hint"
-                android:textSize="15sp" />
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+                <com.go2gogogo.NoteEditText
+                    android:id="@+id/noteInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:gravity="top|start"
+                    android:hint="@string/editor_hint"
+                    android:importantForAutofill="no"
+                    android:includeFontPadding="false"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:lineSpacingExtra="16dp"
+                    android:paddingStart="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp"
+                    android:textColor="@color/editor_accent"
+                    android:textColorHint="@color/editor_hint"
+                    android:textCursorDrawable="@drawable/cursor_black"
+                    android:textSize="15sp" />
+            </ScrollView>
         </FrameLayout>
 
         <LinearLayout

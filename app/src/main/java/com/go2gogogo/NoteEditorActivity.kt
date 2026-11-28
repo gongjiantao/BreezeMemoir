@@ -16,6 +16,7 @@ import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -201,7 +202,7 @@ class NoteEditorActivity : AppCompatActivity() {
             val root = findViewById<View>(R.id.editorRoot)
             root.isFocusableInTouchMode = true
             root.requestFocus()
-            input.post { input.scrollTo(0, 0) }
+            input.post { findViewById<ScrollView>(R.id.noteScroll).scrollTo(0, 0) }
         }
     }
 
