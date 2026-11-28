@@ -145,15 +145,8 @@ class NoteEditorActivity : AppCompatActivity() {
         )
 
         input = findViewById(R.id.noteInput)
-        // 横线间距与首行基线跟随实际字号与行距，避免文字漂浮在横线上方
-        val textMetrics = input.paint.fontMetrics
-        val lineGap = (textMetrics.descent - textMetrics.ascent) + input.lineSpacingExtra
-        findViewById<View>(R.id.editorBody).background = RuledPaperDrawable(
-            lineGap = lineGap,
-            lineColor = ContextCompat.getColor(this, R.color.editor_line),
-            horizontalInset = 14f * density,
-            firstLineOffset = input.totalPaddingTop - textMetrics.ascent + 2f * density
-        )
+        // 稿纸横线由输入框自绘，随正文滚动
+        input.setRuledPaper(ContextCompat.getColor(this, R.color.editor_line), 0f)
 
         categoryButton = findViewById(R.id.categoryButton)
         pinButton = findViewById(R.id.pinButton)

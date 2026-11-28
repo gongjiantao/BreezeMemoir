@@ -1,6 +1,8 @@
 package com.go2gogogo
 
 import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.util.AttributeSet
@@ -43,8 +45,18 @@ class NoteEditText @JvmOverloads constructor(
     private val minimumFlingVelocity = ViewConfiguration.get(context).scaledMinimumFlingVelocity
     private val scroller = OverScroller(context)
     private var velocityTracker: VelocityTracker? = null
+
+    /** 稿纸横线：跟随正文一起滚动 */
+    private val ruledPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = density
+    }
+    private var ruledEnabled = false
+    private var ruledInset = 0f
+    private val ruledBaselineGap = 2f * density
     private var audioPressRunnable: Runnable? = null
     private var pressedAudio: AudioAttachment? = null
+    private var isScrolling = false
     private var downX = 0f
     private var downY = 0f
 
@@ -192,6 +204,44 @@ class NoteEditText @JvmOverloads constructor(
         if (w != oldw) post { refreshStyles() }
     }
 
+    override fun onDraw(canvas: Canvas) {
+        if (ruledEnabled) drawRuledPaper(canvas)
+        super.onDraw(canvas)
+    }
+
+    /** 开启稿纸横线，横线按排版行位置绘制，随内容滚动 */
+    fun setRuledPaper(lineColor: Int, insetPx: Float) {
+        ruledPaint.color = lineColor
+        ruledInset = insetPx
+        ruledEnabled = true
+        invalidate()
+    }
+
+    private fun drawRuledPaper(canvas: Canvas) {
+        val layout = layout ?: return
+        if (layout.lineCount == 0) return
+        val startX = compoundPaddingLeft + ruledInset
+        val endX = width - compoundPaddingRight - ruledInset
+        if (endX <= startX) return
+
+        val offset = totalPaddingTop - scrollY
+        val first = layout.getLineForVertical(scrollY)
+        val last = layout.getLineForVertical(scrollY + height)
+        var lastY = 0f
+        for (i in first..last) {
+            val y = layout.getLineBaseline(i) + offset + ruledBaselineGap
+            canvas.drawLine(startX, y, endX, y, ruledPaint)
+            lastY = y
+        }
+        // 正文不足一屏时，按行距把横线补齐到页面底部
+        val lineHeight = paint.fontMetrics.let { it.descent - it.ascent } + lineSpacingExtra
+        var y = lastY + lineHeight
+        while (y < height - paddingBottom) {
+            canvas.drawLine(startX, y, endX, y, ruledPaint)
+            y += lineHeight
+        }
+    }
+
     override fun onTouchEvent(event: MotionEvent): Boolean {
         val tracker = velocityTracker ?: VelocityTracker.obtain().also { velocityTracker = it }
         tracker.addMovement(event)
@@ -199,6 +249,7 @@ class NoteEditText @JvmOverloads constructor(
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 scroller.forceFinished(true)
+                isScrolling = false
                 val audio = audioAt(event.x, event.y)
                 if (audio != null) {
                     pressedAudio = audio
@@ -223,6 +274,13 @@ class NoteEditText @JvmOverloads constructor(
                     }
                     return true
                 }
+                // 滑动页面时隐藏光标，只有点击才显示
+                if (!isScrolling &&
+                    (abs(event.x - downX) > touchSlop || abs(event.y - downY) > touchSlop)
+                ) {
+                    isScrolling = true
+                    isCursorVisible = false
+                }
             }
 
             MotionEvent.ACTION_UP -> {
@@ -234,6 +292,8 @@ class NoteEditText @JvmOverloads constructor(
                     if (!wasLongPress) onAudioClick?.invoke(pressed)
                     return true
                 }
+                if (!isScrolling && isFocused) isCursorVisible = true
+                isScrolling = false
                 val offset = getOffsetForPosition(event.x, event.y)
                 if (toggleCheckboxAt(offset) || toggleCheckboxAt(offset - 1)) {
                     recycleTracker()

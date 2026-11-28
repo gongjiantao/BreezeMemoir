@@ -114,7 +114,7 @@ class MainActivity : AppCompatActivity() {
     private fun maybeShowPrivacyConsent() {
         val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
         if (prefs.getBoolean(KEY_PRIVACY_AGREED, false)) {
-            ensureWelcomeNote()
+            bootstrapLocalContent()
             return
         }
 
@@ -134,7 +134,7 @@ class MainActivity : AppCompatActivity() {
         dialog.findViewById<View>(R.id.privacyAgree).setOnClickListener {
             prefs.edit().putBoolean(KEY_PRIVACY_AGREED, true).apply()
             dialog.dismiss()
-            ensureWelcomeNote()
+            bootstrapLocalContent()
         }
         dialog.findViewById<View>(R.id.privacyDisagree).setOnClickListener {
             dialog.dismiss()
@@ -158,6 +158,22 @@ class MainActivity : AppCompatActivity() {
                 updatedAt = now
             )
         )
+    }
+
+    /** 把旧版「致用户」正文升级为新版文案 */
+    private fun migrateWelcomeNote() {
+        val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
+        if (prefs.getBoolean(KEY_WELCOME_REFRESHED, false)) return
+        prefs.edit().putBoolean(KEY_WELCOME_REFRESHED, true).apply()
+        val old = repository.load().firstOrNull {
+            it.content.startsWith("致用户") && it.content.contains("愿你有记录生活的耐心")
+        } ?: return
+        repository.save(old.copy(content = getString(R.string.welcome_note_content)))
+    }
+
+    private fun bootstrapLocalContent() {
+        ensureWelcomeNote()
+        migrateWelcomeNote()
         notes = repository.load()
         noteAdapter.submit(notes)
         updateCategories()
@@ -388,5 +404,6 @@ class MainActivity : AppCompatActivity() {
         const val KEY_NIGHT_MODE = "night_mode_v2"
         const val KEY_PRIVACY_AGREED = "privacy_agreed"
         const val KEY_WELCOME_ADDED = "welcome_note_added"
+        const val KEY_WELCOME_REFRESHED = "welcome_note_refreshed"
     }
 }
